@@ -59,6 +59,8 @@ make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ct SIDE=left
 make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=tp SIDE=both    # Half with Azoteq TPS43
 make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ct SIDE=both    # Half with Cirque TM040040
 
+```
+
 Flashing & Bootloader SOP (RP2040)
 First-time flashing (blank chip): Hold the BOOT button while plugging in USB (or hold BOOT and tap RESET) to mount the RPI-RP2 drive, then drag and drop the .uf2 firmware file.
 
