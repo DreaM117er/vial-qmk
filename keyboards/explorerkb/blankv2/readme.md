@@ -5,7 +5,7 @@
 
 A split ortholinear keyboard (4x6 / 5x6 convertible layout) powered by RP2040 Pro Micro, supporting interchangeable EC11 rotary encoders, Azoteq TPS43 rectangular trackpads, and Cirque TM040040 circular trackpads.
 
-> Notice: Blank v2 DO NOT support the different trackpads on the dual-side, split version setup.
+> Notice: Blank v2 DO NOT support split-version that setup different types of touchpads on the left and right side.
 
 * Keyboard Maintainer: [DreaM117er](https://github.com/DreaM117er)
 * Hardware Supported: RP2040 Pro Micro (`GP0` single-wire serial split communication)
