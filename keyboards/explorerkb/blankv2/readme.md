@@ -21,21 +21,43 @@ A split ortholinear keyboard (4x6 / 5x6 convertible layout) powered by RP2040 Pr
 Make examples for this keyboard (use `-j4` to prevent high RAM spikes during Vial LTO linking):
 
 ```bash
+# ==========================================
+# Solo Versions (Single-hand standalone)
+# ==========================================
+
+# Solo Left (USB plugged into Left half)
+make -j4 explorerkb/blankv2/mcu/rp2040:solo_left DEVICE=none   # Pure matrix
+make -j4 explorerkb/blankv2/mcu/rp2040:solo_left DEVICE=ec     # EC11 rotary encoder
+make -j4 explorerkb/blankv2/mcu/rp2040:solo_left DEVICE=tp     # Azoteq TPS43
+make -j4 explorerkb/blankv2/mcu/rp2040:solo_left DEVICE=ct     # Cirque TM040040
+
+# Solo Right (USB plugged into Right half)
+make -j4 explorerkb/blankv2/mcu/rp2040:solo_right DEVICE=none  # Pure matrix
+make -j4 explorerkb/blankv2/mcu/rp2040:solo_right DEVICE=ec    # EC11 rotary encoder
+make -j4 explorerkb/blankv2/mcu/rp2040:solo_right DEVICE=tp    # Azoteq TPS43
+make -j4 explorerkb/blankv2/mcu/rp2040:solo_right DEVICE=ct    # Cirque TM040040
+
+# ==========================================
+# Split Versions (GP0 single-wire serial)
+# ==========================================
+
 # Pure key matrix (no encoder, no touchpad)
 make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=none
 
 # Dual EC11 rotary encoders (both halves)
 make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ec
 
-# Single-side touchpad (Right side)
-make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=tp SIDE=right   # Azoteq TPS43
-make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ct SIDE=right   # Cirque TM040040
+# Single-side touchpad — Right side (Azoteq TPS43 / Cirque TM040040)
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=tp SIDE=right
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ct SIDE=right
+
+# Single-side touchpad — Left side (Azoteq TPS43 / Cirque TM040040)
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=tp SIDE=left
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ct SIDE=left
 
 # Dual / Heterogeneous touchpads (flash each half with its matching driver)
-make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ct SIDE=both    # Left: Cirque TM040040
-make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=tp SIDE=both    # Right: Azoteq TPS43
-
-```
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=tp SIDE=both    # Half with Azoteq TPS43
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ct SIDE=both    # Half with Cirque TM040040
 
 Flashing & Bootloader SOP (RP2040)
 First-time flashing (blank chip): Hold the BOOT button while plugging in USB (or hold BOOT and tap RESET) to mount the RPI-RP2 drive, then drag and drop the .uf2 firmware file.
