@@ -1,22 +1,45 @@
-# Explorer Keyboard Blank #RGB
+# Explorer Keyboard Blank v2
 
-![Blank](https://github.com/DreaM117er/Explorer-Keyboard-Blank/raw/main/pic/info/info4.jpg)
+![Blank v2 4x6](https://github.com/DreaM117er/Explorer-Keyboard-Blank/raw/main/pic/info2/info.jpg)
+![Blank v2 5x6](https://github.com/DreaM117er/Explorer-Keyboard-Blank/raw/main/pic/info2/info2.jpg)
 
-The 3rd. Explorer Keyboard series, a Plank like split keyboard with muti-unit and 5V RGB LED Keylight.
+A split ortholinear keyboard (4x6 / 5x6 convertible layout) powered by RP2040 Pro Micro, supporting interchangeable EC11 rotary encoders, Azoteq TPS43 rectangular trackpads, and Cirque TM040040 circular trackpads.
 
 * Keyboard Maintainer: [DreaM117er](https://github.com/DreaM117er)
+* Hardware Supported: RP2040 Pro Micro (`GP0` single-wire serial split communication)
 * Keymap Supported: QMK, VIAL
 
-## Building the firmware
+## Hardware Pinout & Shared-Pin Rules
 
-Make example for this keyboard (after setting up your build environment):
+* **Split Serial (`GP0`):** Both halves communicate via single-wire half-duplex serial on `GP0` (`MASTER_RIGHT` by default).
+* **Shared Peripheral Pins (`GP2` / `GP3`):** Pin 6 (`GP2`) and Pin 7 (`GP3`) are shared between the EC11 rotary encoder (`A/B`) and `I2C1` (`SDA/SCL`).
+  * Setting `DEVICE=ec` enables the EC11 encoder and disables I2C.
+  * Setting `DEVICE=tp` or `DEVICE=ct` enables `I2C1` for the touchpad and disables the encoder on that side.
 
-**RP2040 ProMicro supported: (RECOMMAND)**
+## Building the Firmware
 
-    make explorerkb/blankrgb/mcu/rp2040:[KEYMAP]
+Make examples for this keyboard (use `-j4` to prevent high RAM spikes during Vial LTO linking):
 
-or
+```bash
+# Pure key matrix (no encoder, no touchpad)
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=none
 
-    qmk compile -c -kb explorerkb/blankrgb/mcu/rp2040 -km [KEYMAP]
+# Dual EC11 rotary encoders (both halves)
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ec
 
-See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
+# Single-side touchpad (Right side)
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=tp SIDE=right   # Azoteq TPS43
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ct SIDE=right   # Cirque TM040040
+
+# Dual / Heterogeneous touchpads (flash each half with its matching driver)
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=ct SIDE=both    # Left: Cirque TM040040
+make -j4 explorerkb/blankv2/mcu/rp2040:vial DEVICE=tp SIDE=both    # Right: Azoteq TPS43
+
+```
+
+Flashing & Bootloader SOP (RP2040)
+First-time flashing (blank chip): Hold the BOOT button while plugging in USB (or hold BOOT and tap RESET) to mount the RPI-RP2 drive, then drag and drop the .uf2 firmware file.
+
+Subsequent updates: Once any QMK/Vial firmware is flashed, double-tap the RESET button within 500ms to enter RPI-RP2 bootloader mode directly.
+
+See the build environment setup and the make instructions for more information. Brand new to QMK? Start with our Complete Newbs Guide.
